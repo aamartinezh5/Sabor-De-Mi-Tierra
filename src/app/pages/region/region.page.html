@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ regionActiva }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="chips-wrap">
+    <ion-chip
+      *ngFor="let r of regiones"
+      [color]="r === regionActiva ? 'danger' : 'medium'"
+      (click)="cambiarRegion(r)">
+      {{ r }}
+    </ion-chip>
+  </div>
+
+  <p class="contador">{{ recetas.length }} plato(s) encontrado(s)</p>
+
+  <div class="recipes-grid">
+    <ion-card *ngFor="let rec of recetas" button (click)="irAReceta(rec.id)">
+      <img [src]="rec.imagen" [alt]="rec.nombre" class="card-img"/>
+      <ion-card-header>
+        <ion-card-title>{{ rec.nombre }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-badge color="warning">⏱️ {{ rec.tiempo }}</ion-badge>
+        <ion-badge
+          [color]="rec.dificultad==='Fácil' ? 'success' : rec.dificultad==='Media' ? 'primary' : 'danger'"
+          style="margin-left:6px">
+          {{ rec.dificultad }}
+        </ion-badge>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="recetas.length === 0" class="empty">
+    <ion-icon name="restaurant-outline"></ion-icon>
+    <p>No hay recetas para esta región aún.</p>
+  </div>
+
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "SaborDeMiTierra",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

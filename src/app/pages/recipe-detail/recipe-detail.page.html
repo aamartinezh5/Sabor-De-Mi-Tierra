@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ receta?.nombre }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="receta">
+
+  <img [src]="receta.imagen" [alt]="receta.nombre" class="hero-img"/>
+
+  <div class="info-bar">
+    <ion-badge color="secondary">📍 {{ receta.region }}</ion-badge>
+    <ion-badge color="warning">⏱️ {{ receta.tiempo }}</ion-badge>
+    <ion-badge
+      [color]="receta.dificultad==='Fácil' ? 'success' : receta.dificultad==='Media' ? 'primary' : 'danger'">
+      {{ receta.dificultad }}
+    </ion-badge>
+  </div>
+
+  <ion-card>
+    <ion-card-content>{{ receta.descripcion }}</ion-card-content>
+  </ion-card>
+
+  <ion-list-header>
+    <ion-label><b>🛒 Ingredientes</b></ion-label>
+  </ion-list-header>
+  <ion-list lines="full">
+    <ion-item *ngFor="let ing of receta.ingredientes">
+      <ion-icon name="checkmark-circle-outline" slot="start" color="success"></ion-icon>
+      <ion-label>{{ ing }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list-header>
+    <ion-label><b>👨‍🍳 Preparación</b></ion-label>
+  </ion-list-header>
+  <div class="steps">
+    <div *ngFor="let paso of receta.pasos; let i = index" class="step">
+      <div class="step-num">{{ i + 1 }}</div>
+      <div class="step-text">{{ paso }}</div>
+    </div>
+  </div>
+
+  <div class="yt-section">
+    <ion-button expand="block" color="danger" (click)="abrirYoutube()">
+      <ion-icon name="logo-youtube" slot="start"></ion-icon>
+      Ver preparación en YouTube
+    </ion-button>
+  </div>
+
+</ion-content>
